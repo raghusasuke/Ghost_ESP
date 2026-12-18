@@ -118,8 +118,10 @@ bool xpt2046_read(lv_indev_drv_t * drv, lv_indev_data_t * data)
         
         xpt2046_corr(&x, &y);
         xpt2046_avg(&x, &y);
+        x = LV_HOR_RES - x;
+        y = LV_HOR_RES - y;
         last_x = x;
-        last_y = LV_VER_RES - y;
+        last_y = y;
 
         ESP_LOGV(TAG, "x = %d, y = %d", x, y);
     }
